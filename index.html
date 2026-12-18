@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little Deadline Village: Pixel Edition</title>
+  <!-- Pixel font (falls back to monospace if offline) -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top bar: title + coins, XP and today's date -->
+  <header id="topbar">
+    <h1>Little Deadline Village</h1>
+    <div id="hud">
+      <span id="date"></span>
+      <span>Coins <b id="coins">0</b></span>
+      <span>XP <b id="xp">0</b></span>
+    </div>
+  </header>
+
+  <!-- The game world. Everything inside #stage is positioned over the canvas. -->
+  <main id="stage">
+    <canvas id="game" width="320" height="180"></canvas>
+    <div id="prompt" class="hidden">Press E to interact</div>
+
+    <!-- Assignment overview -->
+    <aside id="overview" class="panel">
+      <div class="ov-head">
+        <strong>Tasks <span id="ov-count"></span></strong>
+        <button class="btn small" id="ov-add">+ Add</button>
+        <button class="btn small" id="ov-toggle">-</button>
+      </div>
+      <ul id="ov-list"></ul>
+    </aside>
+
+    <div id="toasts"></div>
+  </main>
+
+  <p id="help">Move: WASD or arrow keys. Talk to a villager: E. Close a window: Esc.</p>
+
+  <!-- Villager dialogue window (only one exists, so two can never open at once) -->
+  <section id="dialogue" class="panel hidden" role="dialog" aria-label="Villager dialogue">
+    <div class="dlg-head">
+      <strong id="d-name"></strong>
+      <span id="d-pers" class="chip"></span>
+      <span id="d-stage" class="chip"></span>
+    </div>
+    <p id="d-line" class="speech"></p>
+    <dl class="info">
+      <dt>Assignment</dt><dd id="d-title"></dd>
+      <dt>Subject</dt><dd id="d-subject"></dd>
+      <dt>Deadline</dt><dd id="d-deadline"></dd>
+      <dt>Status</dt><dd id="d-status"></dd>
+      <dt>Progress</dt><dd><div class="bar"><i id="d-bar"></i></div><span id="d-pct"></span></dd>
+    </dl>
+    <!-- Assignment details panel (shown by "View assignment") -->
+    <div id="d-details" class="details hidden">
+      <p id="d-notes"></p>
+      <p id="d-extra"></p>
+    </div>
+    <div id="d-progress-row" class="hidden">
+      <input type="range" id="d-slider" min="0" max="100" step="5">
+      <span id="d-slider-val"></span>
+      <button class="btn small good" id="d-save-progress">Save</button>
+    </div>
+    <div class="btns">
+      <button class="btn" id="b-view">View assignment</button>
+      <button class="btn" id="b-progress">Update progress</button>
+      <button class="btn good" id="b-complete">Mark completed</button>
+      <button class="btn" id="b-edit">Edit</button>
+      <button class="btn bad" id="b-delete">Delete</button>
+      <button class="btn" id="b-close">Close</button>
+    </div>
+  </section>
+
+  <!-- Add / edit assignment form -->
+  <div id="formModal" class="modal hidden">
+    <div class="panel formbox">
+      <h2 id="f-heading">Add assignment</h2>
+      <label>Villager name <input id="f-name" maxlength="20"></label>
+      <label>Personality <select id="f-pers"></select></label>
+      <label>Subject <select id="f-subject"></select></label>
+      <label>Assignment title <input id="f-title" maxlength="60"></label>
+      <label>Deadline <input id="f-deadline" type="date"></label>
+      <label>Notes (optional) <textarea id="f-notes" rows="2" maxlength="300"></textarea></label>
+      <p id="f-error" class="error"></p>
+      <div class="btns">
+        <button class="btn good" id="f-save">Save</button>
+        <button class="btn" id="f-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>S
